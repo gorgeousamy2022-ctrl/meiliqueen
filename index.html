@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>美力清 MeiLiQueen｜SEO × AIO/GEO 提案</title>
+<style>
+  :root{
+    --bg:#fffaf5;
+    --card:#ffffff;
+    --text:#2e2e2e;
+    --muted:#6f6f6f;
+    --brand:#e98b2a;
+    --brand2:#f5b85a;
+    --soft:#fff0df;
+    --line:#f0dfcb;
+    --good:#2f7f62;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:linear-gradient(180deg,#fffaf5 0%,#ffffff 35%,#fffaf5 100%);
+    color:var(--text);
+    line-height:1.7;
+  }
+  .nav{
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,.9);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px;margin:auto;padding:14px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{font-weight:800;color:var(--brand);letter-spacing:.04em}
+  .nav a{color:#555;text-decoration:none;font-size:14px;margin-left:14px}
+  .hero{
+    max-width:1180px;margin:auto;padding:88px 20px 64px;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center;
+  }
+  .kicker{
+    display:inline-block;background:var(--soft);color:#a95d13;
+    padding:7px 12px;border-radius:999px;font-size:14px;font-weight:700;
+    margin-bottom:18px;
+  }
+  h1{font-size:56px;line-height:1.12;margin:0 0 18px}
+  h1 span{color:var(--brand)}
+  .lead{font-size:21px;color:#5c5c5c;max-width:760px}
+  .hero-card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:24px;padding:26px;box-shadow:0 14px 40px rgba(130,85,30,.08)
+  }
+  .hero-card .big{
+    font-size:48px;font-weight:800;color:var(--brand);line-height:1
+  }
+  .hero-card p{margin:8px 0 0;color:var(--muted)}
+  .container{max-width:1180px;margin:auto;padding:0 20px}
+  section{padding:60px 0}
+  .section-title{font-size:38px;line-height:1.2;margin:0 0 14px}
+  .section-sub{color:var(--muted);max-width:850px;margin-bottom:28px}
+  .grid{display:grid;gap:18px}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:24px;
+    box-shadow:0 10px 30px rgba(120,78,28,.06)
+  }
+  .card h3{margin:0 0 8px;font-size:21px}
+  .card p{margin:0;color:var(--muted)}
+  .metric{font-size:38px;font-weight:800;color:var(--brand);margin-bottom:6px}
+  .quote{
+    background:linear-gradient(135deg,var(--brand),#f2a649);
+    color:white;border-radius:24px;padding:34px;
+    font-size:29px;font-weight:800;line-height:1.45;
+    box-shadow:0 18px 45px rgba(233,139,42,.22)
+  }
+  .mini{font-size:14px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;background:white;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  th,td{padding:16px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#fff3e5;color:#8d5418}
+  tr:last-child td{border-bottom:none}
+  .flow{
+    display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px
+  }
+  .pill{
+    background:white;border:1px solid var(--line);padding:16px 22px;border-radius:999px;font-weight:800
+  }
+  .arrow{color:var(--brand);font-size:28px;font-weight:800}
+  .cluster{
+    display:grid;grid-template-columns:1fr;gap:14px;max-width:700px;margin:28px auto 0
+  }
+  .cluster .center{
+    background:var(--brand);color:white;padding:20px;border-radius:18px;text-align:center;font-weight:800;font-size:22px
+  }
+  .cluster .children{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .cluster .children div{background:white;border:1px solid var(--line);padding:16px;border-radius:16px;text-align:center;font-weight:700}
+  .article-structure{counter-reset:num}
+  .article-structure .step{
+    display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line)
+  }
+  .article-structure .step:last-child{border-bottom:none}
+  .article-structure .step:before{
+    counter-increment:num;content:counter(num);
+    min-width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    background:var(--soft);color:#9f5b17;font-weight:800
+  }
+  .tag{display:inline-block;padding:4px 9px;border-radius:999px;background:#eef7f2;color:var(--good);font-size:12px;font-weight:700}
+  footer{padding:48px 20px 70px;text-align:center;color:#777}
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:56px}
+    h1{font-size:42px}
+    .grid-4,.grid-3,.grid-2{grid-template-columns:1fr}
+    .cluster .children{grid-template-columns:1fr}
+    .nav .links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <div class="brand">MeiLiQueen × SEO / AIO / GEO</div>
+    <div class="links">
+      <a href="#status">現況</a>
+      <a href="#strategy">策略</a>
+      <a href="#articles">4篇規劃</a>
+      <a href="#kpi">KPI</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div>
+    <div class="kicker">品牌搜尋能見度啟動提案</div>
+    <h1>先讓 Google 知道<br><span>「美力清是誰」</span></h1>
+    <p class="lead">美力清已經有產品、有品牌，但目前在搜尋端的基礎認知仍非常薄弱。這次不做過度擴張，而是用 4 篇 2,000 字以上的 SEO × AIO/GEO 內容，建立第一層品牌與產品語意。</p>
+  </div>
+  <div class="hero-card">
+    <div class="mini">第一階段定位</div>
+    <div class="big">4 篇</div>
+    <p>高品質長篇內容<br>SEO × AIO/GEO 基礎佈局<br>每篇 2,000 字以上</p>
+  </div>
+</header>
+
+<main class="container">
+
+<section id="status">
+  <h2 class="section-title">01｜目前最大的問題：搜尋能見度幾乎為 0</h2>
+  <p class="section-sub">第三方 SEO 工具目前顯示，美力清網站幾乎尚未建立自然搜尋與 AI 搜尋的基礎訊號。這不代表市場沒有需求，而是需求目前還沒有與「美力清」建立連結。</p>
+
+  <div class="grid grid-4">
+    <div class="card"><div class="metric">0</div><h3>Organic Keywords</h3><p>目前沒有穩定被辨識的自然搜尋關鍵字。</p></div>
+    <div class="card"><div class="metric">0</div><h3>Organic Traffic</h3><p>自然搜尋流量仍未形成。</p></div>
+    <div class="card"><div class="metric">0</div><h3>Backlinks / Ref. Domains</h3><p>外部網站對品牌的引用訊號尚未建立。</p></div>
+    <div class="card"><div class="metric">0</div><h3>AI / ChatGPT Visibility</h3><p>AI 搜尋端目前也幾乎沒有品牌存在感。</p></div>
+  </div>
+
+  <div style="margin-top:28px" class="quote">
+    不是市場沒有搜尋需求，而是目前搜尋需求還沒有連結到「美力清」。
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">02｜市場其實有搜尋量</h2>
+  <p class="section-sub">從 Keyword Planner 數據來看，蛋白飲相關主題已經有明確搜尋需求；現階段的任務，不是教育市場，而是讓美力清開始進入這個搜尋版圖。</p>
+  <table>
+    <thead><tr><th>關鍵字</th><th>平均月搜尋量</th><th>策略角色</th></tr></thead>
+    <tbody>
+      <tr><td><strong>蛋白飲</strong></td><td>4,400</td><td>核心大字，建立主題中心</td></tr>
+      <tr><td><strong>高蛋白飲品</strong></td><td>2,400</td><td>延伸產品類型搜尋</td></tr>
+      <tr><td><strong>蛋白飲推薦</strong></td><td>1,300</td><td>高商業意圖搜尋</td></tr>
+      <tr><td><strong>高蛋白飲</strong></td><td>1,300</td><td>需求型延伸關鍵字</td></tr>
+      <tr><td><strong>大豆蛋白飲</strong></td><td>70</td><td>更精準、貼近產品屬性的長尾字</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="strategy">
+  <h2 class="section-title">03｜第一階段不是搶第一名，而是「建立認知」</h2>
+  <p class="section-sub">只有 4 篇內容，就不應該用「短期大幅搶排名」來設定錯誤期待。第一階段最重要的，是讓搜尋引擎理解品牌、產品與主題的關係。</p>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>希望 Google 開始理解</h3>
+      <p>美力清 → 蛋白飲品牌 → 大豆蛋白飲 → 女性日常營養補充 → 蛋白質補充 / 飲用時機 / 產品選擇</p>
+    </div>
+    <div class="card">
+      <h3>第一階段目標</h3>
+      <p><strong>從「Google 不知道我是誰」走向「Google 開始知道美力清在談什麼」。</strong></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">04｜SEO、AIO、GEO 到底差在哪？</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <span class="tag">SEO</span>
+      <h3>讓 Google 找得到你</h3>
+      <p>當消費者搜尋「蛋白飲推薦」「大豆蛋白飲」「蛋白飲什麼時候喝」，美力清的內容有機會進入搜尋結果。</p>
+    </div>
+    <div class="card">
+      <span class="tag">AIO</span>
+      <h3>讓 Google AI 看得懂你</h3>
+      <p>以清楚問題、答案、段落、FAQ 與結構化內容，增加 Google AI Overview 理解與引用的可能性。</p>
+    </div>
+    <div class="card">
+      <span class="tag">GEO</span>
+      <h3>讓生成式 AI 認識你</h3>
+      <p>長期建立品牌實體與主題資訊，讓 ChatGPT、Gemini、Perplexity 等生成式引擎更容易辨識品牌。</p>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="pill">SEO：建立內容基礎</div>
+    <div class="arrow">→</div>
+    <div class="pill">AIO：強化搜尋理解</div>
+    <div class="arrow">→</div>
+    <div class="pill">GEO：擴大 AI 能見度</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">05｜這三件事不是分開做</h2>
+  <p class="section-sub">AI 搜尋仍需從可讀取、可信任的網頁資訊中擷取與整理答案，因此 SEO 仍然是基礎。AIO 與 GEO，是在 SEO 基礎上，進一步讓內容更適合 AI 理解與引用。</p>
+  <div class="quote">
+    SEO 建立內容資產 → AIO 提升答案可讀性 → GEO 擴大品牌在 AI 時代的被理解與被引用機會。
+  </div>
+</section>
+
+<section id="articles">
+  <h2 class="section-title">06｜美力清第一階段內容策略</h2>
+  <p class="section-sub">預算有限，更要把每一篇文章放在對的位置。本階段以 4 篇 2,000 字以上內容，建立一個小型 Topic Cluster。</p>
+
+  <div class="cluster">
+    <div class="center">蛋白飲</div>
+    <div class="children">
+      <div>蛋白飲推薦</div>
+      <div>大豆蛋白</div>
+      <div>蛋白飲怎麼喝</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">07｜4 篇文章規劃</h2>
+  <table>
+    <thead><tr><th>#</th><th>文章主題</th><th>策略目的</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td><strong>蛋白飲是什麼？蛋白飲怎麼選？</strong></td><td>建立「蛋白飲」核心主題與網站基本相關性。</td></tr>
+      <tr><td>02</td><td><strong>蛋白飲推薦怎麼挑？從成分、蛋白質來源到飲用需求一次看</strong></td><td>切入商業搜尋意圖，承接有選購需求的消費者。</td></tr>
+      <tr><td>03</td><td><strong>大豆蛋白飲是什麼？與乳清蛋白差在哪？</strong></td><td>建立產品差異與大豆蛋白專業認知。</td></tr>
+      <tr><td>04</td><td><strong>蛋白飲什麼時候喝？早餐、運動後、日常補充完整解析</strong></td><td>切入使用情境與長尾搜尋需求。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2 class="section-title">08｜每篇 2,000+ 字，不只是「寫長」</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>一篇文章，同時服務三種讀者</h3>
+      <p><strong>消費者：</strong>看得懂、找到答案、建立產品理解。<br>
+      <strong>Google：</strong>理解頁面主題、品牌與關鍵字關聯。<br>
+      <strong>AI：</strong>取得容易擷取、摘要與引用的資訊結構。</p>
+    </div>
+    <div class="card article-structure">
+      <div class="step">Quick Answer：第一段直接回答核心問題</div>
+      <div class="step">H2 / H3：完整展開搜尋需求</div>
+      <div class="step">比較表格 / 條列資訊</div>
+      <div class="step">自然置入美力清產品情境</div>
+      <div class="step">FAQ：整理使用者常見提問</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">09｜我們不是寫 4 篇業配文</h2>
+  <p class="section-sub">SEO 的邏輯，不是先講「品牌多好」，而是先回答使用者真的會搜尋的問題。</p>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>消費者會搜尋</h3>
+      <p>蛋白飲推薦<br>蛋白飲什麼時候喝<br>大豆蛋白好嗎<br>乳清跟大豆蛋白差在哪<br>早餐喝蛋白飲可以嗎</p>
+    </div>
+    <div class="card">
+      <h3>內容轉換邏輯</h3>
+      <p><strong>先回答問題 → 建立專業 → 自然帶出品牌 → 產生產品興趣</strong></p>
+    </div>
+  </div>
+</section>
+
+<section id="kpi">
+  <h2 class="section-title">10｜第一階段合理 KPI</h2>
+  <p class="section-sub">4 篇內容不應承諾短期首頁，而應觀察搜尋引擎是否開始理解並測試曝光美力清。</p>
+  <div class="grid grid-3">
+    <div class="card"><h3>01｜收錄</h3><p>4 篇文章逐步進入 Google Index。</p></div>
+    <div class="card"><h3>02｜關鍵字</h3><p>Organic Keywords 是否從 0 開始增加。</p></div>
+    <div class="card"><h3>03｜曝光</h3><p>Search Impression 是否開始出現。</p></div>
+    <div class="card"><h3>04｜語意</h3><p>建立「美力清 × 蛋白飲 × 大豆蛋白 × 女性營養」的關聯。</p></div>
+    <div class="card"><h3>05｜資料</h3><p>觀察哪一類主題率先取得曝光與點擊。</p></div>
+    <div class="card"><h3>06｜下一階段</h3><p>依成效決定是否擴充內容、外部聲量與技術優化。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="quote">
+    預算有限，不代表 SEO 不能開始。<br><br>
+    與其一次大量產出內容，第一階段更重要的是選對 4 個搜尋主題，建立 Google 對美力清最基本的品牌與產品認知。<br><br>
+    先讓搜尋引擎知道「美力清是誰」，再逐步讓更多正在找蛋白飲的人找到美力清。
+  </div>
+</section>
+
+</main>
+
+<footer>
+  美力清 MeiLiQueen｜SEO × AIO/GEO 第一階段內容佈局提案
+</footer>
+
+</body>
+</html>
